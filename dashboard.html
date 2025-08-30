@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Human Intrusion Detection Dashboard</title>
+</head>
+<body>
+    <h1>Intrusion Detection Dashboard</h1>
+    <p>Last captured frame:</p>
+    <img id="frame" src="{{ url_for('static', filename='current_frame.jpg') }}" alt="Current Frame" width="640" height="480" />
+    <br><br>
+    <button onclick="startDetection()">Start Detection</button>
+
+    <script>
+        function startDetection() {
+            fetch('/start')
+                .then(response => response.text())
+                .then(data => alert(data));
+        }
+
+        // Refresh image every 2 seconds to show latest frame
+        setInterval(() => {
+            const img = document.getElementById('frame');
+            img.src = "{{ url_for('static', filename='current_frame.jpg') }}" + '?t=' + new Date().getTime();
+        }, 2000);
+    </script>
+</body>
+</html>
